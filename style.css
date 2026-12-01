@@ -147,6 +147,34 @@ h1 span { color: #527844; }
 .counter-controls { display: flex; justify-content: center; gap: 7px; }
 .counter-controls span { width: 28px; height: 7px; background: #d7e17d; }
 .counter-controls span:last-child { background: #ee8769; }
+.nick-command {
+  position: relative;
+  z-index: 1;
+  min-width: 180px;
+  padding: 22px 24px;
+  border: 4px solid #294b37;
+  background: #f3f2e9;
+  box-shadow: 9px 9px 0 rgba(34, 58, 36, .18);
+  color: #294b37;
+  font: 700 36px/1 var(--display);
+  letter-spacing: -1.5px;
+  text-align: center;
+  transform: rotate(-3deg);
+}
+.chat-stack {
+  position: relative;
+  z-index: 1;
+  min-width: 190px;
+  padding: 18px 20px;
+  border: 3px solid #294b37;
+  border-radius: 3px;
+  background: #f3f2e9;
+  box-shadow: 8px 8px 0 rgba(34, 58, 36, .16);
+  color: #294b37;
+  font: 700 25px/1.2 var(--display);
+  text-align: center;
+  transform: rotate(2deg);
+}
 .generic-art-mark { position: relative; z-index: 1; color: #294b37; font: 600 66px/1 var(--display); }
 .project-art--monochrome { background: #191919; }
 .project-art--monochrome::before { right: -95px; bottom: -202px; width: 280px; height: 280px; transform: rotate(45deg); background: #5d5d5d; }

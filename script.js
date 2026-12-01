@@ -10,7 +10,7 @@ const projects = [
     description: "A nickname plugin that adds a /nick command for easy in-game name changes.",
     tags: ["Bukkit", "Minecraft"],
     url: "https://www.curseforge.com/minecraft/bukkit-plugins/nickcore-ultimate",
-    artMark: "NC"
+    visual: "nick"
   },
   {
     name: "Stackable Chat",
@@ -18,7 +18,7 @@ const projects = [
     description: "Stacks repeated chat messages to keep conversations readable and reduce chat spam.",
     tags: ["Minecraft", "Chat"],
     url: "https://www.curseforge.com/minecraft/mc-mods/stackable-chat",
-    artMark: "SC"
+    visual: "chat"
   },
   {
     name: "Pawn-io",
@@ -48,7 +48,23 @@ function makeProjectArtwork(project) {
     ? "project-art project-art--monochrome"
     : "project-art";
 
-  if (project.visual === "counter") {
+  if (project.visual === "nick") {
+    artwork.setAttribute("role", "img");
+    artwork.setAttribute("aria-label", "Illustration of the /nick Minecraft command");
+
+    const command = document.createElement("div");
+    command.className = "nick-command";
+    command.textContent = "/nick";
+    artwork.append(command);
+  } else if (project.visual === "chat") {
+    artwork.setAttribute("role", "img");
+    artwork.setAttribute("aria-label", "Illustration of a repeated Minecraft chat message stacked three times");
+
+    const stack = document.createElement("div");
+    stack.className = "chat-stack";
+    stack.textContent = "Stack (3)";
+    artwork.append(stack);
+  } else if (project.visual === "counter") {
     artwork.setAttribute("role", "img");
     artwork.setAttribute("aria-label", "Illustration of a simple tasbeeh counter interface");
 
