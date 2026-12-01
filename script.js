@@ -5,6 +5,22 @@ const profile = {
 
 const projects = [
   {
+    name: "Nickcore",
+    category: "Minecraft plugin",
+    description: "A nickname plugin that adds a /nick command for easy in-game name changes.",
+    tags: ["Bukkit", "Minecraft"],
+    url: "https://www.curseforge.com/minecraft/bukkit-plugins/nickcore-ultimate",
+    artMark: "NC"
+  },
+  {
+    name: "Stackable Chat",
+    category: "Minecraft mod",
+    description: "Stacks repeated chat messages to keep conversations readable and reduce chat spam.",
+    tags: ["Minecraft", "Chat"],
+    url: "https://www.curseforge.com/minecraft/mc-mods/stackable-chat",
+    artMark: "SC"
+  },
+  {
     name: "Pawn-io",
     category: "Minecraft mod",
     description: "Everyday Minecraft essentials, rethought: a sharper, more capable toolkit with a clean black-and-white theme.",
