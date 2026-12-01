@@ -21,16 +21,6 @@ const projects = [
     visual: "chat"
   },
   {
-    name: "Pawn-io",
-    category: "Minecraft mod",
-    description: "Everyday Minecraft essentials, rethought: a sharper, more capable toolkit with a clean black-and-white theme.",
-    tags: ["Minecraft", "Utility"],
-    url: "https://pawn-io.me/",
-    linkLabel: "Visit website",
-    image: "assets/pawn-io.svg",
-    theme: "monochrome"
-  },
-  {
     name: "Tasbeeh Counter",
     category: "Minecraft mod",
     description: "A simple in-game counter for doing tasbeeh without switching apps or reaching for a separate counter.",
