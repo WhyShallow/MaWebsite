@@ -73,7 +73,15 @@
             </div>
             <p class="section-note">Mods, tools, and side quests.<br>More things are always in progress.</p>
           </div>
-          <div class="project-grid" id="projectGrid" aria-live="polite"></div>
+          <div class="project-carousel">
+            <button class="project-arrow project-arrow--previous" id="previousProject" type="button" aria-label="Previous project">
+              <span aria-hidden="true">←</span>
+            </button>
+            <div class="project-grid" id="projectGrid" aria-live="polite"></div>
+            <button class="project-arrow project-arrow--next" id="nextProject" type="button" aria-label="Next project">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
         </div>
       </section>
 

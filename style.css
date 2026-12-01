@@ -130,8 +130,14 @@ h1 span { color: #527844; }
 .work-section .eyebrow, .youtube-section .eyebrow { color: #b3c0ae; }
 .section-heading h2, .about-copy h2, .youtube-copy h2 { margin-bottom: 0; font-size: 44px; line-height: 1.12; font-weight: 600; }
 .section-note { margin: 0 0 4px; color: #b5c0b9; font-size: 13px; line-height: 1.7; text-align: right; }
-.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-.project-card { min-width: 0; overflow: hidden; background: #f3f2e9; color: var(--ink); transition: transform 220ms ease, box-shadow 220ms ease; }
+.project-carousel { width: 100%; display: grid; grid-template-columns: 56px minmax(280px, 620px) 56px; justify-content: center; align-items: center; gap: 18px; }
+.project-grid { min-width: 0; position: relative; display: grid; grid-template-columns: 1fr; overflow: hidden; }
+.project-card { width: 100%; min-width: 0; overflow: hidden; background: #f3f2e9; color: var(--ink); transition: transform 220ms ease, box-shadow 220ms ease; }
+.project-card + .project-card { position: absolute; inset: 0; }
+.project-arrow { width: 56px; height: 56px; display: grid; place-items: center; border: 1px solid #9aaa9c; border-radius: 50%; background: transparent; color: #f4f3e9; cursor: pointer; font: 600 24px/1 var(--display); transition: background-color 180ms ease, color 180ms ease, transform 180ms ease, border-color 180ms ease; }
+.project-arrow:hover { border-color: var(--lime); background: var(--lime); color: #1d3128; transform: scale(1.06); }
+.project-arrow:active { transform: scale(.96); }
+.project-arrow:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
 @media (hover: hover) {
   .project-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(10, 28, 19, .2); }
   .project-card:hover .project-art-image.is-loaded { transform: scale(1.045); }
@@ -513,6 +519,8 @@ h1 span { color: #527844; }
   .section-heading { align-items: start; flex-direction: column; gap: 14px; }
   .section-heading h2 { font-size: 38px; }
   .section-note { text-align: left; }
+  .project-carousel { grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 8px; }
+  .project-arrow { width: 48px; height: 48px; }
   .project-grid { grid-template-columns: 1fr; }
   .project-art { height: 205px; }
   .about-section { min-height: 0; padding-block: 70px; grid-template-columns: 1fr; gap: 36px; }

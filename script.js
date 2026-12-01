@@ -143,9 +143,64 @@ function makeProjectCard(project, index) {
   return card;
 }
 
-for (const [index, project] of projects.entries()) {
-  projectGrid.append(makeProjectCard(project, index));
+let currentProjectIndex = 0;
+let isChangingProject = false;
+
+function showProject(index, direction = "next") {
+  if (isChangingProject) return;
+
+  const nextIndex = (index + projects.length) % projects.length;
+  const nextCard = makeProjectCard(projects[nextIndex], nextIndex);
+  const currentCard = projectGrid.querySelector(".project-card");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  isChangingProject = true;
+  nextCard.setAttribute("aria-hidden", "true");
+
+  if (!currentCard || prefersReducedMotion) {
+    projectGrid.replaceChildren(nextCard);
+    nextCard.removeAttribute("aria-hidden");
+  } else {
+    const outgoingX = direction === "next" ? "-42px" : "42px";
+    const incomingX = direction === "next" ? "42px" : "-42px";
+    const outgoingAnimation = currentCard.animate([
+      { opacity: 1, transform: "translateX(0) scale(1)" },
+      { opacity: 0, transform: `translateX(${outgoingX}) scale(.97)` }
+    ], { duration: 260, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "forwards" });
+
+    projectGrid.append(nextCard);
+    nextCard.animate([
+      { opacity: 0, transform: `translateX(${incomingX}) scale(.97)` },
+      { opacity: 1, transform: "translateX(0) scale(1)" }
+    ], { duration: 420, easing: "cubic-bezier(.16, 1, .3, 1)", fill: "both" });
+
+    outgoingAnimation.finished.finally(() => {
+      if (currentCard.isConnected) currentCard.remove();
+      nextCard.removeAttribute("aria-hidden");
+    });
+  }
+
+  currentProjectIndex = nextIndex;
+  document.querySelector("#previousProject").setAttribute("aria-label", `Previous project: ${projects[(nextIndex - 1 + projects.length) % projects.length].name}`);
+  document.querySelector("#nextProject").setAttribute("aria-label", `Next project: ${projects[(nextIndex + 1) % projects.length].name}`);
+  window.setTimeout(() => { isChangingProject = false; }, prefersReducedMotion ? 0 : 430);
 }
+
+const previousProject = document.querySelector("#previousProject");
+const nextProject = document.querySelector("#nextProject");
+previousProject.addEventListener("click", () => showProject(currentProjectIndex - 1, "previous"));
+nextProject.addEventListener("click", () => showProject(currentProjectIndex + 1, "next"));
+
+document.querySelector(".project-carousel").addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  showProject(
+    event.key === "ArrowLeft" ? currentProjectIndex - 1 : currentProjectIndex + 1,
+    event.key === "ArrowLeft" ? "previous" : "next"
+  );
+});
+
+showProject(0);
 
 const latestWallpaper = document.querySelector("#latestWallpaper");
 const newestWallpaper = window.wallpaperCatalog.at(-1);
